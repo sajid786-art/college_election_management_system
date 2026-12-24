@@ -20,7 +20,7 @@
 6. Run `python app.py`.
 7. Open `http://127.0.0.1:5000`.
 
-The app automatically creates/migrates the database on startup. Keep `database.db` in this folder unless `DATABASE_PATH` is set.
+The app stores data in PostgreSQL: set `DATABASE_URL`. It creates the tables on startup. If no admin exists, it creates one from `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
 ## Configure Gmail OTP
 1. Turn on 2-Step Verification for the Gmail account used by the application.
@@ -37,7 +37,7 @@ Existing student accounts are retained. Their Hall Ticket Number will be blank a
 ## Deployment notes
 - Use `gunicorn app:app` as the web start command.
 - Set `SECRET_KEY`, Gmail SMTP variables, and `COOKIE_SECURE=1` on the hosting provider.
-- Use a persistent disk/volume for `database.db`; ephemeral hosting storage can be lost on redeploy/restart.
+- Candidate photos are saved on the app's disk; use a persistent volume for them.
 - Use HTTPS. Do not enable Flask debug mode in production.
 - This is an application-level duplicate-identity control, not proof that a hall ticket belongs to the person entering it. An administrator should verify the hall ticket against the university record before assigning it.
 
