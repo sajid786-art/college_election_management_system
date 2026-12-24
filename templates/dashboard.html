@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+    <nav class="dashboard-nav">
+
+        <h2>🎓 SATAVAHANA UNIVERSITY</h2>
+
+        <a href="{{ url_for('logout') }}" class="logout-button">
+            Logout
+        </a>
+
+    </nav>
+
+    <main class="dashboard-content">
+
+        <div class="welcome-card">
+
+            <h1>Welcome, {{ student_name }}!</h1>
+
+            <p>
+                <p>
+                     Welcome to Satavahana University College Election Management System.
+                     Participate in student elections and make your voice count.
+               </p>
+
+            </p>
+
+            <h3>Student Dashboard</h3>
+
+            <p>
+                Your student account is ready.
+                Candidate information and voting features
+                will be added in the upcoming steps.
+            </p>
+
+        </div>
+
+
+  <div class="dashboard-cards">
+
+    <div class="dashboard-card">
+
+        <h2>👤</h2>
+
+        <h3>My Profile</h3>
+
+        <p>Student account access</p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <h2>🗳️</h2>
+
+        <h3>Online Voting</h3>
+
+        <p>View candidates and participate in elections.</p>
+
+        <a href="{{ url_for('candidates') }}"
+           class="admin-action-button">
+
+            View Candidates
+
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+         <h2>📊</h2>
+
+         <h3>Election Results</h3>
+
+         <p>View the official Satavahana University election results.</p>
+
+         <a href="{{ url_for('student_results') }}"
+       class="admin-action-button">
+
+        View Election Results
+
+        </a>
+
+      </div>
+
+</div>
+
+
+    </main>
+
+</body>
+</html>

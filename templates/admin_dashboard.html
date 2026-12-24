@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <header class="admin-navbar">
+        <h2>🎓 Satavahana University Admin Panel</h2>
+
+        <a href="{{ url_for('admin_logout') }}" class="logout-button">
+            Logout
+        </a>
+    </header>
+
+    <main class="admin-content">
+
+        <h1>Welcome, {{ admin_name }}!</h1>
+
+        <p class="admin-subtitle">
+            Manage students, candidates and  Satavahana University college elections.
+        </p>
+
+        <!-- EDIT ADMIN PROFILE BUTTON -->
+<div class="admin-profile-link">
+
+    <a href="{{ url_for('edit_admin_profile') }}"
+       class="edit-btn">
+        ✏️ Edit Admin Profile
+    </a>
+
+</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Statistics -->
+        <div class="admin-stats">
+
+            <div class="stat-card">
+                <h2>👨‍🎓</h2>
+                <h3>{{ total_students }}</h3>
+                <p>Registered Students</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>👥</h2>
+                <h3>{{ total_candidates }}</h3>
+                <p>Total Candidates</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>🗳️</h2>
+                <h3>{{ total_votes }}</h3>
+                <p>Total Votes</p>
+            </div>
+
+        </div>
+
+
+        <!-- ELECTION VOTING CONTROLS -->
+        <section class="student-section">
+
+            <h2>🗳️ University Election Voting Management</h2>
+
+            <p>
+                Current Voting Status:
+
+                {% if voting_open %}
+                    <strong style="color: green;">
+                        OPEN
+                    </strong>
+                {% else %}
+                    <strong style="color: red;">
+                        CLOSED
+                    </strong>
+                {% endif %}
+
+            </p>
+
+            <div class="admin-actions">
+
+                <!-- OPEN VOTING FORM -->
+                <form method="POST"
+                      action="{{ url_for('voting_control') }}"
+                      onsubmit="return confirm('Are you sure you want to OPEN voting?');">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <input type="hidden"
+                           name="action"
+                           value="open">
+
+                    <button type="submit"
+                            class="admin-action-button"
+                            {% if voting_open %}disabled{% endif %}>
+                        🔓 Open Voting
+                    </button>
+
+                </form>
+
+
+                <!-- CLOSE VOTING FORM -->
+                <form method="POST"
+                      action="{{ url_for('voting_control') }}"
+                      onsubmit="return confirm('Are you sure you want to CLOSE voting?');">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <input type="hidden"
+                           name="action"
+                           value="close">
+
+                    <button type="submit"
+                            class="admin-action-button"
+                            {% if not voting_open %}disabled{% endif %}>
+                        🔒 Close Voting
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- Management Buttons -->
+        <div class="admin-actions">
+
+            <a href="{{ url_for('manage_candidates') }}"
+               class="admin-action-button">
+                + Manage Candidates
+            </a>
+
+            <a href="#students"
+               class="admin-action-button">
+                View Students
+            </a>
+
+            <a href="{{ url_for('admin_results') }}"
+               class="admin-action-button">
+                📊 Election Results Management
+            </a>
+
+        </div>
+
+        <!-- Student Management -->
+        <section class="student-section" id="students">
+
+            <h2>Registered Students</h2>
+
+            <div class="table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Email Address</th>
+                            <th>Hall Ticket Number</th>
+                            <th>Hall Ticket Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        <tr>
+                            <td>{{ student.id }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>{{ student.email }}</td>
+                            <td>{{ student.hall_ticket or 'Not assigned' }}</td>
+                            <td>
+                                {% if student.hall_ticket_verified %}
+                                    <strong style="color:green;">Verified</strong>
+                                {% elif student.hall_ticket %}
+                                    <strong style="color:#b7791f;">Pending verification</strong>
+                                {% else %}
+                                    <strong style="color:#b91c1c;">Not assigned</strong>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+    <div class="action-buttons">
+
+        <!-- EDIT STUDENT BUTTON -->
+        <a href="{{ url_for('edit_student', student_id=student['id']) }}"
+           class="edit-btn">
+            Edit
+        </a>
+
+        <!-- DELETE STUDENT BUTTON -->
+        <form method="POST"
+              action="{{ url_for('delete_student', student_id=student.id) }}"
+              onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit" class="delete-btn">
+                🗑️ Delete
+            </button>
+
+        </form>
+
+    </div>
+</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="6">
+                                No students registered yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+    
+    </main>
+
+</body>
+</html>

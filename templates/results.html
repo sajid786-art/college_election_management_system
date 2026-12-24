@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Official Election Results | College Election</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="results-page">
+
+    <!-- Navigation -->
+    <nav class="results-navbar">
+
+        <h2>🎓 College Election Portal</h2>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('candidates') }}">Candidates</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+    <!-- Results Main Section -->
+    <main class="results-container">
+
+        <header class="results-heading">
+
+            <span class="results-subtitle">
+                COLLEGE ELECTION MANAGEMENT SYSTEM
+            </span>
+
+            <h1>🏆 Official Election Results</h1>
+
+            <p>
+                Transparency, Participation and Leadership.
+                Thank you to all students who participated
+                in the college election.
+            </p>
+
+        </header>
+
+        {% for group in results %}
+
+        <section class="position-results">
+
+            <div class="position-title">
+
+                <h2>{{ group.position }}</h2>
+
+                <span>
+                    Total Votes: {{ group.total_votes }}
+                </span>
+
+            </div>
+
+            {% if group.status == "Winner" %}
+
+                <div class="winner-announcement">
+                    🏆 Congratulations!
+                    {{ group.winner_names[0] }} is the winner.
+                </div>
+
+            {% elif group.status == "Tie" %}
+
+                <div class="tie-announcement">
+                    ⚖️ Election Tie:
+                    {{ group.winner_names | join(", ") }}
+                </div>
+
+            {% else %}
+
+                <div class="no-votes-announcement">
+                    No votes recorded for this position.
+                </div>
+
+            {% endif %}
+
+            <div class="chart-container">
+
+                {% for candidate in group.candidates %}
+
+                <div class="chart-candidate">
+
+                    <div class="chart-label">
+
+                        <strong>{{ candidate.name }}</strong>
+
+                        <span>
+                            {{ candidate.vote_count }} votes
+                            ({{ candidate.percentage }}%)
+                        </span>
+
+                    </div>
+
+                    <div class="chart-track">
+
+                        <div class="chart-bar
+    {% if group.status == 'Winner' and candidate.name in group.winner_names %}
+        winning-chart-bar
+    {% endif %}"
+    data-percentage="{{ candidate.percentage }}">
+</div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <section class="position-results">
+            <h2>No election results available.</h2>
+        </section>
+
+        {% endfor %}
+
+        <footer class="results-footer">
+            <p>© College Election Management System</p>
+            <p>Secure • Transparent • Democratic</p>
+        </footer>
+
+    </main>
+
+    <!-- Chart Animation -->
+    <script>
+        document.querySelectorAll('.chart-bar').forEach(bar => {
+
+            let percentage =
+                parseFloat(bar.dataset.percentage) || 0;
+
+            percentage = Math.max(0, Math.min(100, percentage));
+
+            bar.style.width = percentage + '%';
+
+        });
+    </script>
+
+</body>
+</html>

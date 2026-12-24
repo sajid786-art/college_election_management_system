@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Election Candidates</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="election-page">
+
+    <!-- Navigation -->
+    <nav class="election-navbar">
+
+        <h2>🎓 Satavahana University</h2>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Section -->
+    <main class="election-content">
+
+        <div class="election-heading">
+
+            <h1>Satavahana University Election Candidates</h1>
+
+            <p>
+                 Explore candidates contesting in Satavahana University elections.
+                 Review their profiles and manifestos before casting your vote.
+           </p>
+
+        </div>
+
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- Candidate Cards -->
+        <div class="election-grid">
+
+            {% for candidate in candidates %}
+
+            <div class="election-card">
+
+                {% if candidate.image %}
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + candidate.image) }}"
+                        alt="{{ candidate.name }}"
+                        class="candidate-photo">
+
+                {% else %}
+
+                    <div class="candidate-placeholder">
+                        👤
+                    </div>
+
+                {% endif %}
+
+
+                <div class="candidate-details">
+
+                    <h2>{{ candidate.name }}</h2>
+
+                    <h3>{{ candidate.position }}</h3>
+
+                    <p>
+                        <strong>Department:</strong>
+                        {{ candidate.department or 'Not specified' }}
+                    </p>
+
+                    <div class="manifesto">
+
+                        <strong>Candidate Manifesto</strong>
+
+                        <p>
+                            {{ candidate.manifesto or 'No manifesto provided.' }}
+                        </p>
+
+                    </div>
+
+
+                    {% if candidate.has_voted %}
+
+                        <button class="voted-button" disabled>
+                            ✓ Already Voted for this Position
+                        </button>
+
+                    {% else %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('vote', candidate_id=candidate.id) }}"
+                            onsubmit="return confirm('Are you sure you want to vote for {{ candidate.name }} for {{ candidate.position }}? You cannot change your vote after submission.');">
+
+                            <input type="hidden" name="csrf_token"
+       value="{{ csrf_token() }}">
+
+                            <button type="submit" class="vote-button">
+                                🗳️ Vote for Candidate
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+                <div class="empty-election">
+
+                    <h2>No Candidates Available</h2>
+
+                    <p>
+                        The administrator has not added any candidates yet.
+                        Please check again later.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+
+    <footer class="election-footer">
+
+        <p>
+           Satavahana University College Election Management System
+        </p>
+
+        <p>
+            Your Vote, Your Voice, Your Future.
+        </p>
+
+    </footer>
+
+</body>
+</html>

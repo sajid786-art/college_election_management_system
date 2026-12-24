@@ -1,0 +1,9 @@
+Static validation performed on the updated package:
+- Python syntax compilation passed for app.py, create_admin.py, and verify_database.py.
+- SQLite schema migration completed on the included database.
+- Existing database record counts remained unchanged: students=3, candidates=1, votes=1, election_settings=1.
+- SQLite rejected a duplicate Hall Ticket Number after normalization.
+- SQLite rejected a duplicate Gmail/email after case/space normalization.
+- Existing unique_student_position_vote index remains present.
+
+A full live Flask/browser test and real Gmail delivery test were not run in this build environment because Flask and Pillow dependencies were not installed and package downloads were unavailable. Install requirements.txt and configure Gmail App Password before testing the application.

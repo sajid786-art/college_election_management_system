@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate Vote Check</title>
+</head>
+<body>
+
+    <h1>Candidate-wise Election Results</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Candidate</th>
+            <th>Position</th>
+            <th>Total Votes</th>
+        </tr>
+
+        {% for candidate in results %}
+        <tr>
+            <td>{{ candidate.name }}</td>
+            <td>{{ candidate.position }}</td>
+            <td>{{ candidate.total_votes }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

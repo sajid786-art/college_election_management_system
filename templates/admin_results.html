@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Satavahana University-Admin Election Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="results-page">
+
+    <nav class="results-navbar">
+
+        <h2>🎓 Satavahana University Administration</h2>
+
+        <div>
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <main class="results-container">
+
+        <header class="results-heading">
+
+            <h1>Satavahana University Election Results Management</h1>
+
+            <p>Monitor University Election votes, winners and election statistics.</p>
+
+        </header>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- Statistics -->
+
+        <div class="results-stats">
+
+            <div class="results-stat-card">
+                <h3>Total Votes</h3>
+                <h1>{{ total_votes }}</h1>
+            </div>
+
+            <div class="results-stat-card">
+                <h3>Total Candidates</h3>
+                <h1>{{ total_candidates }}</h1>
+            </div>
+
+            <div class="results-stat-card">
+
+                <h3>Publication Status</h3>
+
+                {% if published %}
+                    <h2 class="published-text">Published</h2>
+                {% else %}
+                    <h2 class="hidden-text">Not Published</h2>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Publish / Hide Results -->
+
+        <section class="publish-panel">
+
+            <h2>Manage Result Publication</h2>
+
+            {% if published %}
+
+                <p>
+                    Students can currently view election results.
+                </p>
+
+                <form method="POST"
+                      onsubmit="return confirm('Hide election results from students?');">
+
+                      <input type="hidden" name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                    <input type="hidden" name="action" value="hide">
+
+                    <button class="hide-results-button" type="submit">
+                        Hide Results from Students
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p>
+                    Students cannot see election results yet.
+                </p>
+
+                <form method="POST"
+                      onsubmit="return confirm('Publish election results to all students?');">
+
+                      <input type="hidden" name="csrf_token"
+                         value="{{ csrf_token() }}">
+
+                    <input type="hidden" name="action" value="publish">
+
+                    <button class="publish-results-button" type="submit">
+                        Publish Results
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Position-wise Results -->
+
+        {% for group in results %}
+
+        <section class="position-results">
+
+            <div class="position-title">
+
+                <h2>{{ group.position }}</h2>
+
+                <span>
+                    Total Votes: {{ group.total_votes }}
+                </span>
+
+            </div>
+
+
+            {% if group.status == "Winner" %}
+
+                <div class="winner-announcement">
+
+                    🏆 Winner: {{ group.winner_names[0] }}
+
+                </div>
+
+            {% elif group.status == "Tie" %}
+
+                <div class="tie-announcement">
+
+                    ⚖️ Tie between:
+                    {{ group.winner_names | join(", ") }}
+
+                </div>
+
+            {% else %}
+
+                <div class="no-votes-announcement">
+                    No votes have been recorded for this position.
+                </div>
+
+            {% endif %}
+
+
+            <!-- Candidate Vote Chart -->
+
+            <div class="chart-container">
+
+                {% for candidate in group.candidates %}
+
+                <div class="chart-candidate">
+
+                    <div class="chart-label">
+
+                        <strong>{{ candidate.name }}</strong>
+
+                        <span>
+                            {{ candidate.vote_count }} votes
+                            ({{ candidate.percentage }}%)
+                        </span>
+
+                    </div>
+
+                    <div class="chart-track">
+
+                        <div class="chart-bar"
+                          data-percentage="{{ candidate.percentage }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {% else %}
+
+            <section class="position-results">
+                <h2>No candidates available</h2>
+            </section>
+
+        {% endfor %}
+
+    </main>
+
+    <script>
+document.querySelectorAll(".chart-bar").forEach(function(bar) {
+
+    let percentage = Number(bar.dataset.percentage);
+
+    percentage = Math.max(0, Math.min(100, percentage));
+
+    bar.style.width = percentage + "%";
+
+});
+</script>
+
+</body>
+</html>

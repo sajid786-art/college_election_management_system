@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> SATAVAHANA UNIVERSITY COLLEGE ELECTION MANAGEMENT SYSTEMss</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                🎓 SATAVAHANA UNIVERSITY
+            </div>
+
+<ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('register') }}">Register</a></li>
+    <li><a href="{{ url_for('admin_login') }}">Admin</a></li>
+</ul>
+
+            <a href="#features" class="nav-button">
+                Explore
+            </a>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="welcome">WELCOME TO OUR COLLEGE ELECTION PORTAL</p>
+
+            <h1>
+                COLLEGE ELECTION
+                <span>MANAGEMENT SYSTEM</span>
+            </h1>
+
+            <p class="hero-description">
+                Your Vote, Your Voice, Your Future.
+                Participate in student elections and choose
+                the right leaders for your college.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#features" class="btn primary-btn">
+                    Explore Features
+                </a>
+
+                <a href="#how-it-works" class="btn secondary-btn">
+                    How It Works
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About Our Election System</h2>
+
+        <p>
+            The College Election Management System is a digital
+            platform designed to make college elections simple,
+            secure and transparent. Students can participate
+            in elections and select their representatives.
+        </p>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+
+        <h2>Our Main Features</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🎓</div>
+                <h3>Student Registration</h3>
+                <p>Students can create accounts and access the election portal.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🗳️</div>
+                <h3>Online Voting</h3>
+                <p>Eligible students can cast their votes digitally.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Candidate Details</h3>
+                <p>View candidate profiles and their election information.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Election Results</h3>
+                <p>View election results and winning candidates.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <h3>01</h3>
+                <p>Register as a student</p>
+            </div>
+
+            <div class="step">
+                <h3>02</h3>
+                <p>Login to your account</p>
+            </div>
+
+            <div class="step">
+                <h3>03</h3>
+                <p>Select your candidate and vote</p>
+            </div>
+
+            <div class="step">
+                <h3>04</h3>
+                <p>View election results</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <h3>College Election Management System</h3>
+        <p>Designed for Digital and Transparent College Elections.</p>
+        <p>© 2026 College Election Management System. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

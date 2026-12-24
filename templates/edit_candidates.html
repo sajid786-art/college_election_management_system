@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Candidate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <main class="admin-content">
+
+        <div class="candidate-form-card">
+
+            <h1>Edit Candidate</h1>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <input type="hidden" name="csrf_token"
+                 value="{{ csrf_token() }}">
+
+                <label>Candidate Name</label>
+                <input type="text"
+                       name="name"
+                       value="{{ candidate.name }}"
+                       required>
+
+                <label>Election Position</label>
+                <input type="text"
+                       name="position"
+                       value="{{ candidate.position }}"
+                       required>
+
+                <label>Department</label>
+                <input type="text"
+                       name="department"
+                       value="{{ candidate.department or '' }}">
+
+                <label>Manifesto</label>
+                <textarea name="manifesto"
+                          rows="4">{{ candidate.manifesto or '' }}</textarea>
+
+                {% if candidate.image %}
+                    <p>Current photograph:</p>
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + candidate.image) }}"
+                        alt="Current candidate photo"
+                        width="120">
+                {% endif %}
+
+                <label>Upload New Photograph (Optional)</label>
+                <input type="file"
+                       name="image"
+                       accept=".jpg,.jpeg,.png,.webp">
+
+                <button type="submit" class="auth-button">
+                    Update Candidate
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('manage_candidates') }}"
+               class="back-link">
+                ← Back to Candidates
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
